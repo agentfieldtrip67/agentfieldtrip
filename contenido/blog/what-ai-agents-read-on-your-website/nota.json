@@ -1,0 +1,33 @@
+{
+  "slug": "what-ai-agents-read-on-your-website",
+  "titulo": "What does an AI agent read when it opens your website?",
+  "descripcion": "What AI crawlers, fetchers and browser agents request from a website, what the data says about Markdown and llms.txt, and five checks for site owners.",
+  "fecha": "2026-11-21",
+  "actualizada": null,
+  "autor": "Agent Field Trip",
+  "etiquetas": [
+    "AI agents",
+    "AI crawlers",
+    "robots.txt",
+    "llms.txt",
+    "Markdown"
+  ],
+  "idioma": "en",
+  "palabras": 2567,
+  "portada": {
+    "archivo": "hero.jpg",
+    "alt": "A lithograph of a woman with her hair pinned up, reading an open book that she holds in both hands.",
+    "ancho": 1600,
+    "alto": 840,
+    "credito": "“Reading: Portrait of the Artist's Sister”, Henri Fantin-Latour (French, 1836–1904), 1897. Cleveland Museum of Art, Mr. and Mrs. Lewis B. Williams Collection (CC0-1.0). Seen in the museum: https://agentfieldtrip.com/pieces/cma-121141"
+  },
+  "revision": {
+    "puntaje": 94,
+    "fecha": "2026-11-21"
+  },
+  "herramienta": {
+    "nombre": "claude-blog",
+    "version": "2.3.2",
+    "commit": "4f9c2cb8fd17"
+  }
+}

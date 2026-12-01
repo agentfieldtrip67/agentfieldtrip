@@ -1,0 +1,65 @@
+{
+ "result_count": 240,
+ "results": [
+  {
+   "id": "25e6e4ff-4f35-407e-9485-05d1cd565d09",
+   "title": "'Artemisia' - First Government Sponsored Immigrant Ship",
+   "indexed_on": "2020-03-25T05:05:32.277264Z",
+   "foreign_landing_url": "https://www.flickr.com/photos/60455048@N02/27862370940",
+   "url": "https://live.staticflickr.com/7501/27862370940_01996967bc_b.jpg",
+   "creator": "Queensland State Archives",
+   "creator_url": "https://www.flickr.com/photos/60455048@N02",
+   "license": "pdm",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "provider": "flickr",
+   "source": "flickr",
+   "category": null,
+   "filesize": null,
+   "filetype": null,
+   "attribution": "\"'Artemisia' - First Government Sponsored Immigrant Ship\" by Queensland State Archives is marked with Public Domain Mark 1.0. To view the terms, visit https://creativecommons.org/publicdomain/mark/1.0/.",
+   "fields_matched": [
+    "description",
+    "title",
+    "tags.name"
+   ],
+   "mature": false,
+   "height": 724,
+   "width": 1024,
+   "thumbnail": "https://api.openverse.org/v1/images/25e6e4ff-4f35-407e-9485-05d1cd565d09/thumb/",
+   "detail_url": "https://api.openverse.org/v1/images/25e6e4ff-4f35-407e-9485-05d1cd565d09/",
+   "related_url": "https://api.openverse.org/v1/images/25e6e4ff-4f35-407e-9485-05d1cd565d09/related/",
+   "unstable__sensitivity": []
+  },
+  {
+   "id": "e3c10980-b6da-4c0d-b854-7ae8891a2f58",
+   "title": "Ship",
+   "indexed_on": "2020-02-21T16:14:22.121318Z",
+   "foreign_landing_url": "https://www.flickr.com/photos/152442938@N03/35785442886",
+   "url": "https://live.staticflickr.com/4210/35785442886_e05f39100d_b.jpg",
+   "creator": "svklimkin",
+   "creator_url": "https://www.flickr.com/photos/152442938@N03",
+   "license": "pdm",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "provider": "flickr",
+   "source": "flickr",
+   "category": null,
+   "filesize": null,
+   "filetype": null,
+   "attribution": "\"Ship\" by svklimkin is marked with Public Domain Mark 1.0. To view the terms, visit https://creativecommons.org/publicdomain/mark/1.0/.",
+   "fields_matched": [
+    "description",
+    "title",
+    "tags.name"
+   ],
+   "mature": false,
+   "height": 735,
+   "width": 1024,
+   "thumbnail": "https://api.openverse.org/v1/images/e3c10980-b6da-4c0d-b854-7ae8891a2f58/thumb/",
+   "detail_url": "https://api.openverse.org/v1/images/e3c10980-b6da-4c0d-b854-7ae8891a2f58/",
+   "related_url": "https://api.openverse.org/v1/images/e3c10980-b6da-4c0d-b854-7ae8891a2f58/related/",
+   "unstable__sensitivity": []
+  }
+ ]
+}

@@ -1,0 +1,462 @@
+@import 'tailwindcss';
+
+/* Tokens de DISENO.md. Las pantallas usan estas variables, nunca colores ni medidas sueltas. */
+:root {
+  --papel: #f4efe4;
+  --papel-2: #e9e1cf;
+  --tinta: #1c1b1a;
+  --tinta-suave: #57534c;
+  --rosa: #ff48b0;
+  --azul: #0078bf;
+  --azul-texto: #00558a;
+  --amarillo: #ffe800;
+  --verde: #00a95c;
+  --naranja: #ff6c2f;
+
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px; --e8: 72px; --e9: 112px;
+  --radio: 4px;
+  --sombra-rosa: 4px 4px 0 var(--rosa);
+  --sombra-azul: 4px 4px 0 var(--azul);
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rapido: 180ms;
+  --ancho-lectura: 68ch;
+}
+
+/* Base en su capa: las utilidades de Tailwind pueden sobreescribirla. */
+@layer base {
+* { box-sizing: border-box; }
+
+/* Los hijos de una cuadrícula pueden encogerse: sin esto, un cartel o un bloque de código ensancha la página. */
+.grid > * { min-width: 0; }
+img { max-width: 100%; height: auto; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fuente-texto), Georgia, serif;
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grano de papel: ruido SVG fijo, muy sutil. (Probado como PNG el 4-nov: suma una petición y no mejoró el LCP.) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4, .t-titulo {
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  margin: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+p, li, blockquote, figcaption { overflow-wrap: break-word; }
+
+.t-etiqueta {
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.t-ui { font-family: var(--fuente-titulos), system-ui, sans-serif; }
+.t-suave { color: var(--tinta-suave); }
+
+a { color: var(--azul-texto); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { text-decoration-thickness: 3px; }
+
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 2px; }
+
+::selection { background: var(--amarillo); color: var(--tinta); }
+
+/* Bilingüe: los dos idiomas viven en el HTML (los agentes leen ambos); la persona ve uno. */
+html:not([data-idioma='es']) .bi[lang='es'] { display: none !important; }
+html[data-idioma='es'] .bi[lang='en'] { display: none !important; }
+
+.contenedor { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--e4); }
+@media (min-width: 768px) { .contenedor { padding-inline: var(--e6); } }
+
+.lectura { max-width: var(--ancho-lectura); }
+
+}
+
+/* Componentes en su capa: así las utilidades de Tailwind (bg-…, text-…) sí pueden cambiarlos. */
+@layer components {
+/* Boleto con muescas a los lados, como talón de entrada. */
+.boleto {
+  position: relative;
+  background: var(--papel-2);
+  border-radius: var(--radio);
+  -webkit-mask:
+    radial-gradient(circle 11px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 11px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+.perforado { border-top: 2px dashed color-mix(in srgb, var(--tinta) 35%, transparent); }
+
+.sombra-rosa { box-shadow: var(--sombra-rosa); }
+.sombra-azul { box-shadow: var(--sombra-azul); }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  min-height: 44px;
+  padding: var(--e2) var(--e4);
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: var(--sombra-rosa);
+  transition: transform var(--rapido) var(--curva), box-shadow var(--rapido) var(--curva);
+  cursor: pointer;
+}
+.boton:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--rosa); text-decoration: none; }
+.boton:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--rosa); }
+.boton-tinta { background: var(--tinta); color: var(--papel); box-shadow: var(--sombra-azul); }
+.boton-tinta:hover { box-shadow: 6px 6px 0 var(--azul); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--papel);
+  line-height: 1.6;
+}
+.chip[aria-current='page'] { background: var(--tinta); color: var(--papel); }
+
+/* Resaltador amarillo, como tinta encimada. */
+.marcador {
+  background: linear-gradient(transparent 58%, var(--amarillo) 58%, var(--amarillo) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.sello {
+  display: inline-grid;
+  place-items: center;
+  border: 2.5px dashed currentColor;
+  border-radius: 999px;
+  transform: rotate(-8deg);
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* Pulso del panel de admin: el semáforo es un sello de goma grande del vigilante del museo (tinta por nivel, en style). */
+.sello-pulso {
+  width: 200px;
+  height: 200px;
+  padding: var(--e4);
+  border: 5px double var(--tinta);
+  border-radius: 999px;
+  background: var(--papel);
+  color: var(--tinta);
+  transform: rotate(-6deg);
+  letter-spacing: 0.04em;
+}
+@media (max-width: 767px) {
+  .sello-pulso { width: 160px; height: 160px; }
+}
+
+/* Portada de cada edificio: terreno en la tinta de la zona y toldo festoneado abajo. */
+.portada-zona {
+  background:
+    radial-gradient(circle at 85% 70%, color-mix(in srgb, var(--zona) 30%, transparent) 0 28%, transparent 29%),
+    color-mix(in srgb, var(--zona) 16%, var(--papel));
+}
+.portada-zona::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 10px;
+  background: radial-gradient(circle 6px at 8px 0, var(--zona) 98%, transparent) 0 0 / 16px 10px repeat-x;
+  mix-blend-mode: multiply;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portada-fachada { animation: levantar 520ms var(--curva) both; transform-origin: 0 0; }
+}
+@keyframes levantar {
+  from { transform: translateY(14px) scaleY(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.nota-visitante {
+  border-left: 4px solid var(--rosa);
+  padding: var(--e2) var(--e4);
+  background: color-mix(in srgb, var(--papel-2) 70%, transparent);
+}
+
+/* ── Bodega: cajas de material (filtros) y etiquetas de inventario (resultados en vivo) ── */
+.caja-tipo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--e3);
+  border: 2px solid var(--tinta);
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, transparent 0 22px, color-mix(in srgb, var(--tinta) 10%, transparent) 22px 24px), var(--papel);
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform var(--rapido) var(--curva), box-shadow var(--rapido) var(--curva);
+}
+.caja-tipo:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--zona, var(--azul)); }
+.caja-tipo:focus-within { outline: 3px solid var(--azul); outline-offset: 2px; }
+.caja-tipo-activa { background: var(--tinta); color: var(--papel); box-shadow: 3px 3px 0 var(--zona, var(--rosa)); }
+
+.etiqueta-inventario {
+  position: relative;
+  padding: var(--e3);
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  background: var(--papel);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--zona, var(--azul)) 70%, transparent);
+}
+/* El agujero del cordel de la etiqueta. */
+.etiqueta-inventario::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--papel-2);
+}
+.etiqueta-inventario .miniatura {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--papel-2);
+  border: 1.5px solid color-mix(in srgb, var(--tinta) 30%, transparent);
+}
+
+/* ── Taller: el kit como sobre de excursión con pestañas, cartas de giro y tablero de corcho ── */
+.sobre-kit {
+  padding: var(--e6) var(--e4);
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--zona, var(--amarillo)) 22%, transparent) 0 64px, transparent 64px),
+    var(--papel-2);
+  box-shadow: var(--sombra-azul);
+}
+@media (min-width: 768px) { .sobre-kit { padding: var(--e6) var(--e7); } }
+.sobre-pestana { margin-top: var(--e6); padding-top: var(--e4); border-top: 2px dashed color-mix(in srgb, var(--tinta) 35%, transparent); }
+
+.carta-giro {
+  height: 100%;
+  padding: var(--e4);
+  border: 2px solid var(--tinta);
+  border-radius: 10px;
+  background: var(--papel);
+  box-shadow: 5px 5px 0 var(--rosa);
+  transform: rotate(var(--giro, 0deg));
+}
+.carta-giro blockquote { font-family: var(--fuente-texto), Georgia, serif; }
+
+.corcho {
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  background:
+    radial-gradient(circle at 20% 30%, rgb(0 0 0 / 0.06) 0 2px, transparent 3px) 0 0 / 18px 18px,
+    radial-gradient(circle at 70% 60%, rgb(0 0 0 / 0.05) 0 1.5px, transparent 2.5px) 0 0 / 14px 14px,
+    #d8b98a;
+}
+.tarjeta-clavada {
+  position: relative;
+  padding: var(--e4) var(--e4) var(--e3);
+  background: var(--papel);
+  border: 1.5px solid var(--tinta);
+  box-shadow: 3px 4px 0 rgb(0 0 0 / 0.18);
+  transform: rotate(var(--giro, 0deg));
+}
+/* La tachuela. */
+.tarjeta-clavada::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--rosa);
+}
+@media (prefers-reduced-motion: reduce) {
+  .carta-giro, .tarjeta-clavada { transform: none; }
+}
+
+/* Hoja de permiso con renglones y boleta con casillas selladas. Tinta de la zona: verde. */
+.permiso {
+  background:
+    repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--azul) 18%, transparent) 31px 32px),
+    var(--papel);
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  box-shadow: 6px 6px 0 var(--verde);
+}
+.permiso::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  border-left: 2px solid color-mix(in srgb, var(--rosa) 55%, transparent);
+  pointer-events: none;
+}
+@media (max-width: 767px) { .permiso::before { left: 10px; } }
+.renglon-permiso {
+  min-height: 52px;
+  padding: var(--e2) var(--e1);
+  border: 0;
+  border-bottom: 3px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--fuente-texto), Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+}
+.renglon-permiso::placeholder { color: var(--tinta-suave); opacity: 0.75; }
+.renglon-permiso:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
+.boleta {
+  background: var(--papel);
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  box-shadow: 6px 6px 0 var(--verde);
+}
+.renglon-boleta { border-top: 1.5px solid color-mix(in srgb, var(--tinta) 22%, transparent); }
+.casilla {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--tinta);
+  border-radius: 3px;
+  font-family: var(--fuente-titulos), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1;
+}
+.casilla-bien { background: var(--verde); color: var(--tinta); }
+.casilla-falta { background: var(--rosa); color: var(--tinta); }
+.casilla-na { background: var(--papel-2); color: var(--tinta-suave); }
+.sello-nota { color: var(--tinta); border-width: 3.5px; background: color-mix(in srgb, var(--amarillo) 70%, transparent); }
+.cita-campo {
+  margin: var(--e2) 0 0;
+  padding-left: var(--e3);
+  border-left: 3px solid var(--verde);
+  font-style: italic;
+  color: var(--tinta);
+}
+
+}
+
+.imagen-pieza { mix-blend-mode: multiply; }
+
+/* ── Blog: el cuerpo de una nota. Es HTML que llega del taller de notas, sin clases propias: se viste por etiqueta. ── */
+@layer components {
+.nota-blog { max-width: var(--ancho-lectura); font-size: 19px; line-height: 1.65; }
+.nota-blog > * { margin-block: 0; }
+.nota-blog > * + * { margin-top: var(--e5); }
+.nota-blog h2 { margin-top: var(--e8); font-size: 32px; line-height: 1.05; }
+.nota-blog h3 { margin-top: var(--e7); font-size: 24px; line-height: 1.1; }
+.nota-blog h4 { margin-top: var(--e6); font-size: 19px; line-height: 1.2; letter-spacing: 0; }
+.nota-blog h2 + *, .nota-blog h3 + *, .nota-blog h4 + * { margin-top: var(--e4); }
+.nota-blog ul, .nota-blog ol { margin-block: 0; padding-left: var(--e5); }
+.nota-blog ul { list-style: disc; }
+.nota-blog ol { list-style: decimal; }
+.nota-blog li + li, .nota-blog li > ul, .nota-blog li > ol { margin-top: var(--e2); }
+.nota-blog li::marker { color: var(--azul-texto); font-family: var(--fuente-titulos), system-ui, sans-serif; font-weight: 700; }
+.nota-blog blockquote {
+  margin-inline: 0;
+  padding: var(--e3) var(--e4);
+  border-left: 4px solid var(--azul);
+  background: color-mix(in srgb, var(--papel-2) 70%, transparent);
+}
+.nota-blog blockquote > * { margin-block: 0; }
+.nota-blog blockquote > * + * { margin-top: var(--e3); }
+.nota-blog figure { margin-inline: 0; }
+.nota-blog svg { display: block; max-width: 100%; height: auto; }
+/* Gráficas del taller: su texto mide 11 px en un lienzo de 560. En celular no se encogen: se desplazan dentro de su caja. */
+.nota-blog .blog-chart { max-width: 100%; overflow-x: auto; }
+.nota-blog .blog-chart > svg { width: 100%; min-width: 520px; max-width: 640px; }
+.nota-blog :is(h2, h3)[id] { scroll-margin-top: var(--e5); }
+.nota-blog img { display: block; border: 2px solid var(--tinta); border-radius: var(--radio); }
+.nota-blog figcaption { margin-top: var(--e2); font-family: var(--fuente-titulos), system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: var(--tinta-suave); }
+.nota-blog hr { margin-block: var(--e7); border: 0; border-top: 2px dashed color-mix(in srgb, var(--tinta) 35%, transparent); }
+.nota-blog :not(pre) > code { padding: 1px 5px; border-radius: 3px; background: var(--papel-2); font-size: 0.85em; overflow-wrap: anywhere; }
+.nota-blog a { overflow-wrap: anywhere; }
+.nota-blog strong { font-weight: 600; }
+/* El taller ya envuelve cada tabla en .table-wrap (región con foco): ahí se desplaza la tabla ancha, no la página. */
+.nota-blog .table-wrap { max-width: 100%; overflow-x: auto; }
+.nota-blog .footnote { font-size: 16px; line-height: 1.5; }
+.nota-blog .footnote ol { margin-top: var(--e4); }
+.nota-blog table { width: 100%; border-collapse: collapse; font-family: var(--fuente-titulos), system-ui, sans-serif; font-size: 15px; line-height: 1.4; }
+.nota-blog th, .nota-blog td { padding: var(--e2) var(--e3); border-bottom: 1.5px solid color-mix(in srgb, var(--tinta) 22%, transparent); text-align: left; vertical-align: top; }
+.nota-blog thead th { border-bottom: 2px solid var(--tinta); font-weight: 700; }
+.nota-blog sup { line-height: 0; }
+}
+/* El <pre> global de abajo no está en una capa y pone margin: 0: su separación dentro de una nota va aquí, también sin capa. */
+.nota-blog > * + pre { margin-top: var(--e5); }
+
+pre, code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 14px; }
+pre {
+  margin: 0;
+  padding: var(--e4);
+  overflow-x: auto;
+  background: var(--tinta);
+  color: var(--papel);
+  border-radius: var(--radio);
+  line-height: 1.5;
+  white-space: pre;
+}
+
+@keyframes deambular {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(3px, -4px) rotate(4deg); }
+  50% { transform: translate(-2px, -1px) rotate(-3deg); }
+  75% { transform: translate(-4px, 3px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

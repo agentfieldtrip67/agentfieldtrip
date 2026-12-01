@@ -1,0 +1,156 @@
+{
+ "results": [
+  {
+   "uri": "https://api.sketchfab.com/v3/models/3bb6e09e48384b849a04b60a1fc504ae",
+   "uid": "3bb6e09e48384b849a04b60a1fc504ae",
+   "name": "Cat's head from the Cutty Sark",
+   "staffpickedAt": "2019-11-22T16:19:33.444817",
+   "viewCount": 6736,
+   "likeCount": 198,
+   "animationCount": 0,
+   "viewerUrl": "https://sketchfab.com/3d-models/none-3bb6e09e48384b849a04b60a1fc504ae",
+   "embedUrl": "https://sketchfab.com/models/3bb6e09e48384b849a04b60a1fc504ae/embed",
+   "commentCount": 7,
+   "isDownloadable": true,
+   "publishedAt": "2019-11-22T08:04:05.398507",
+   "categories": [
+    {
+     "name": "cultural-heritage-history"
+    }
+   ],
+   "thumbnails": {
+    "images": [
+     {
+      "url": "https://media.sketchfab.com/models/3bb6e09e48384b849a04b60a1fc504ae/thumbnails/8b9b5024abeb4fd0aa0a9a5b1c343fcb/a8561f4893c4429fa50d2278b326a8fa.jpeg",
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "url": "https://media.sketchfab.com/models/3bb6e09e48384b849a04b60a1fc504ae/thumbnails/8b9b5024abeb4fd0aa0a9a5b1c343fcb/8b944725838d43d8a3759455412dcf3b.jpeg",
+      "width": 1024,
+      "height": 576
+     },
+     {
+      "url": "https://media.sketchfab.com/models/3bb6e09e48384b849a04b60a1fc504ae/thumbnails/8b9b5024abeb4fd0aa0a9a5b1c343fcb/b129011946774cf0b9a21a084500044f.jpeg",
+      "width": 720,
+      "height": 405
+     }
+    ]
+   },
+   "user": {
+    "uid": "f4f7efd721424475bea219e5bc380c56",
+    "username": "ScottishMaritimeMuseum",
+    "displayName": "Scottish Maritime Museum",
+    "profileUrl": "https://sketchfab.com/ScottishMaritimeMuseum",
+    "account": "prem",
+    "avatar": {
+     "uri": "https://api.sketchfab.com/v3/avatars/87eaa7e6b2044221a1ef8d608737c5e1",
+     "images": [
+      {
+       "size": 441,
+       "width": 32,
+       "url": "https://media.sketchfab.com/avatars/87eaa7e6b2044221a1ef8d608737c5e1/302a11fa08b14251945f4c99460ab194.png",
+       "height": 32
+      },
+      {
+       "size": 644,
+       "width": 48,
+       "url": "https://media.sketchfab.com/avatars/87eaa7e6b2044221a1ef8d608737c5e1/fe1d6e5f6ba547a69d50b83414641200.png",
+       "height": 48
+      },
+      {
+       "size": 1227,
+       "width": 90,
+       "url": "https://media.sketchfab.com/avatars/87eaa7e6b2044221a1ef8d608737c5e1/f6e0d254d18d449489834017ceac76ef.png",
+       "height": 90
+      }
+     ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/f4f7efd721424475bea219e5bc380c56"
+   },
+   "description": "Sailing ships were often bestowed with elaborate carvings and this wooden cat once adorned the famous 'Cutty Sark'. The ship was actually built in Dumbarton, on site currently occupying Scottish Maritime Museum building.\n\nA cathead is a lar…",
+   "faceCount": 139040,
+   "createdAt": "2019-11-21T07:02:07.035371",
+   "vertexCount": 69514,
+   "isAgeRestricted": false,
+   "license": {
+    "uid": "7c23a1ba438d4306920229c12afcb5f9",
+    "label": "CC0 Public Domain"
+   }
+  },
+  {
+   "uri": "https://api.sketchfab.com/v3/models/9846a9e2af0a4e44a87bb5838670f77c",
+   "uid": "9846a9e2af0a4e44a87bb5838670f77c",
+   "name": "Chinese Junk Ship - Science Museum",
+   "staffpickedAt": null,
+   "viewCount": 10732,
+   "likeCount": 212,
+   "animationCount": 0,
+   "viewerUrl": "https://sketchfab.com/3d-models/none-9846a9e2af0a4e44a87bb5838670f77c",
+   "embedUrl": "https://sketchfab.com/models/9846a9e2af0a4e44a87bb5838670f77c/embed",
+   "commentCount": 2,
+   "isDownloadable": true,
+   "publishedAt": "2019-10-09T17:13:24.761937",
+   "categories": [],
+   "thumbnails": {
+    "images": [
+     {
+      "url": "https://media.sketchfab.com/models/9846a9e2af0a4e44a87bb5838670f77c/thumbnails/d434ef2431c643cc879d652f82c9324a/5bf818dc6a444ff4bb9c2d7212e9cd18.jpeg",
+      "width": 1920,
+      "height": 1080
+     },
+     {
+      "url": "https://media.sketchfab.com/models/9846a9e2af0a4e44a87bb5838670f77c/thumbnails/d434ef2431c643cc879d652f82c9324a/fbd264f14ce0430e818d094b905aeaa8.jpeg",
+      "width": 1024,
+      "height": 576
+     },
+     {
+      "url": "https://media.sketchfab.com/models/9846a9e2af0a4e44a87bb5838670f77c/thumbnails/d434ef2431c643cc879d652f82c9324a/262750a956ab404f81097cba024108db.jpeg",
+      "width": 720,
+      "height": 405
+     }
+    ]
+   },
+   "user": {
+    "uid": "0dca0f8b55514f1e84ddadf47cc299a8",
+    "username": "sciencemuseum",
+    "displayName": "Science Museum Group",
+    "profileUrl": "https://sketchfab.com/sciencemuseum",
+    "account": "prem",
+    "avatar": {
+     "uri": "https://api.sketchfab.com/v3/avatars/888ff859624c487e904b46e4ece67134",
+     "images": [
+      {
+       "size": 600,
+       "width": 32,
+       "url": "https://media.sketchfab.com/avatars/888ff859624c487e904b46e4ece67134/b2d015c2814e47649448495d7b3e8ee4.jpeg",
+       "height": 32
+      },
+      {
+       "size": 1139,
+       "width": 48,
+       "url": "https://media.sketchfab.com/avatars/888ff859624c487e904b46e4ece67134/76689f7872554e338223e0a87443368e.jpeg",
+       "height": 48
+      },
+      {
+       "size": 2267,
+       "width": 90,
+       "url": "https://media.sketchfab.com/avatars/888ff859624c487e904b46e4ece67134/aab32ce3d47e4168ab1a7b1ee5baedff.jpeg",
+       "height": 90
+      }
+     ]
+    },
+    "uri": "https://api.sketchfab.com/v3/users/0dca0f8b55514f1e84ddadf47cc299a8"
+   },
+   "description": "Point cloud of a Chinese junk ship exhibited at the Science Museum in London. Data courtesy of the Science Museum (https://www.sciencemuseum.org.uk). Point cloud processed and uploaded through NUBIGON. For more, see: www.nubigon.com",
+   "faceCount": 0,
+   "createdAt": "2019-10-08T18:32:30.764794",
+   "vertexCount": 5344469,
+   "isAgeRestricted": false,
+   "license": {
+    "uid": "7c23a1ba438d4306920229c12afcb5f9",
+    "label": "CC0 Public Domain"
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NLWeb Schema Map de Agent Field Trip (forma <url><loc><schema> de la implementación de referencia de ora.ai).
+     Solo lista lo que de verdad es schema.org: la portada trae JSON-LD (Organization, WebSite y SoftwareApplication).
+     Los JSON del acervo (/data/*.json) y el RSS NO son schema.org y por eso no van aquí. -->
+<schemamap xmlns="http://www.nlweb.ai/schemas/schemamap/0.1">
+  <url>
+    <loc>https://agentfieldtrip.com/</loc>
+    <schema>https://schema.org/Organization</schema>
+  </url>
+</schemamap>

@@ -1,0 +1,47 @@
+{
+ "responseHeader": {
+  "status": 0,
+  "QTime": 67,
+  "params": {
+   "query": "(text:ship OR text:ship OR text__reviews:ship) AND (licenseurl:*publicdomain* OR licenseurl:*zero*) AND mediatype:movies",
+   "qin": "ship AND (licenseurl:*publicdomain* OR licenseurl:*zero*) AND mediatype:movies",
+   "fields": "identifier,title,creator,date,licenseurl",
+   "wt": "json",
+   "rows": 4,
+   "start": 0
+  }
+ },
+ "response": {
+  "numFound": 1572,
+  "start": 0,
+  "docs": [
+   {
+    "creator": "Gratien D'Haese",
+    "date": "2013-04-02T00:00:00Z",
+    "identifier": "Linux_Disaster_Recovery_With_Rear_",
+    "licenseurl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "title": "Linux_Disaster_Recovery_With_Rear_"
+   },
+   {
+    "date": "2024-08-26T00:00:00Z",
+    "identifier": "ft-6-klg-ykk-i-8-1",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "title": "FT 6 Klg YKk I 8[ 1]"
+   },
+   {
+    "creator": "KonCcategory3",
+    "date": "2025-01-01T00:00:00Z",
+    "identifier": "the-dragon-family-1988-Geekjuicemedia",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "title": "龍之家族 The Dragon Family (GeekJuiceMedia)"
+   },
+   {
+    "creator": "MICHAEL_ALMOND",
+    "date": "2023-03-22T00:00:00Z",
+    "identifier": "blue-and-magenta",
+    "licenseurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "title": "Blue And Magenta"
+   }
+  ]
+ }
+}

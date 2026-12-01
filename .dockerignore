@@ -1,0 +1,11 @@
+.git
+.next
+.datos
+.puerta
+.env
+.env.*
+node_modules
+evidencia
+entregables
+tests
+*.log

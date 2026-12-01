@@ -1,0 +1,135 @@
+{
+ "numberOfResults": 36,
+ "foundAssets": [
+  {
+   "assetId": "Ground111",
+   "releaseDate": "2026-09-12 14:00:00",
+   "earlyReleaseDate": "2026-08-03 14:27:00",
+   "dataType": "Material",
+   "creationMethod": "PBRPhotogrammetry",
+   "category": null,
+   "downloadCount": 14318,
+   "downloadCountMonth": 9857,
+   "downloadCountWeek": 3484,
+   "popularityScore": 130.715458821171,
+   "dataTypeName": "Material",
+   "dataTypeDescription": "A photo texture with PBR maps.",
+   "creationMethodName": "Height field photogrammetry",
+   "creationMethodDescription": "Displacement generated using photogrammetry.",
+   "displayName": "Ground 111",
+   "customDisplayName": "",
+   "description": "",
+   "displayCategory": "Ground",
+   "shortLink": "https://ambientcg.com/a/Ground111",
+   "dimensionX": 280,
+   "dimensionY": 280,
+   "dimensionZ": 0,
+   "nextVariationAssetId": null,
+   "previousVariationAssetId": null,
+   "nextAssetId": null,
+   "previousAssetId": null,
+   "previewType": "Default",
+   "maps": [
+    "color",
+    "displacement",
+    "normal"
+   ],
+   "hasUsd": false,
+   "previewImage": {
+    "64-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/64-PNG/Ground111.png",
+    "128-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/128-PNG/Ground111.png",
+    "256-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground111.png",
+    "512-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-PNG/Ground111.png"
+   },
+   "downloadFolders": {
+    "default": {
+     "downloadFiletypeCategories": {
+      "zip": {
+       "downloads": [
+        {
+         "fullDownloadPath": "https://ambientcg.com/get?file=Ground111_1K-JPG.zip",
+         "downloadLink": "https://ambientcg.com/get?file=Ground111_1K-JPG.zip",
+         "fileName": "Ground111_1K-JPG.zip",
+         "size": 9761806,
+         "attribute": "1K-JPG"
+        },
+        {
+         "fullDownloadPath": "https://ambientcg.com/get?file=Ground111_2K-JPG.zip",
+         "downloadLink": "https://ambientcg.com/get?file=Ground111_2K-JPG.zip",
+         "fileName": "Ground111_2K-JPG.zip",
+         "size": 34401646,
+         "attribute": "2K-JPG"
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "assetId": "Ground107",
+   "releaseDate": "2026-08-02 20:00:00",
+   "earlyReleaseDate": "2026-07-23 20:00:00",
+   "dataType": "Material",
+   "creationMethod": "PBRPhotogrammetry",
+   "category": null,
+   "downloadCount": 8987,
+   "downloadCountMonth": 4026,
+   "downloadCountWeek": 1550,
+   "popularityScore": 40.064013782671054,
+   "dataTypeName": "Material",
+   "dataTypeDescription": "A photo texture with PBR maps.",
+   "creationMethodName": "Height field photogrammetry",
+   "creationMethodDescription": "Displacement generated using photogrammetry.",
+   "displayName": "Ground 107",
+   "customDisplayName": "",
+   "description": "",
+   "displayCategory": "Ground",
+   "shortLink": "https://ambientcg.com/a/Ground107",
+   "dimensionX": 280,
+   "dimensionY": 280,
+   "dimensionZ": 0,
+   "nextVariationAssetId": null,
+   "previousVariationAssetId": null,
+   "nextAssetId": null,
+   "previousAssetId": null,
+   "previewType": "Default",
+   "maps": [
+    "color",
+    "displacement",
+    "normal"
+   ],
+   "hasUsd": false,
+   "previewImage": {
+    "64-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/64-PNG/Ground107.png",
+    "128-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/128-PNG/Ground107.png",
+    "256-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/256-PNG/Ground107.png",
+    "512-PNG": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/512-PNG/Ground107.png"
+   },
+   "downloadFolders": {
+    "default": {
+     "downloadFiletypeCategories": {
+      "zip": {
+       "downloads": [
+        {
+         "fullDownloadPath": "https://ambientcg.com/get?file=Ground107_1K-JPG.zip",
+         "downloadLink": "https://ambientcg.com/get?file=Ground107_1K-JPG.zip",
+         "fileName": "Ground107_1K-JPG.zip",
+         "size": 9788283,
+         "attribute": "1K-JPG"
+        },
+        {
+         "fullDownloadPath": "https://ambientcg.com/get?file=Ground107_2K-JPG.zip",
+         "downloadLink": "https://ambientcg.com/get?file=Ground107_2K-JPG.zip",
+         "fileName": "Ground107_2K-JPG.zip",
+         "size": 34715310,
+         "attribute": "2K-JPG"
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

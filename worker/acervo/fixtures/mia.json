@@ -1,0 +1,99 @@
+{
+ "hits": {
+  "total": {
+   "value": 62,
+   "relation": "eq"
+  },
+  "hits": [
+   {
+    "_source": {
+     "id": 42326,
+     "title": "Treasure Ship",
+     "classification": "Prints",
+     "object_name": "Print (Shijō surimono)",
+     "dated": "1859",
+     "accession_number": "P.77.27.191",
+     "artist": "Shunsei 春生",
+     "rights_type": "Public Domain",
+     "image_width": 4715,
+     "image_height": 3560,
+     "image": "valid",
+     "Rights_Image_Display": "Full"
+    }
+   },
+   {
+    "_source": {
+     "id": 118169,
+     "title": "American Ship",
+     "classification": "Calligraphy",
+     "object_name": "hanging scroll",
+     "dated": "first half 20th century",
+     "accession_number": "2013.29.966",
+     "artist": "Fukuda Kodōjin",
+     "rights_type": "Public Domain",
+     "image_width": 1897,
+     "image_height": 7957,
+     "image": "valid",
+     "Rights_Image_Display": "Full"
+    }
+   },
+   {
+    "_source": {
+     "id": 96875,
+     "title": "Teapot with quasi-European ship and chop boat",
+     "classification": "Ceramics",
+     "object_name": "Teapot with quasi-European ship and chop boat",
+     "dated": "c. 1730",
+     "accession_number": "2004.261.28a, b",
+     "artist": "China",
+     "rights_type": "Public Domain",
+     "image_width": 2592,
+     "image_height": 1936,
+     "image": "valid",
+     "Rights_Image_Display": "Full"
+    }
+   },
+   {
+    "_source": {
+     "id": 57519,
+     "title": "Norris Ship Canal",
+     "classification": "Prints",
+     "object_name": "Print",
+     "dated": "20th century",
+     "accession_number": "P.12, 410",
+     "artist": "Bror Julius Olsson (B.J.O.) Nordfeldt",
+     "image_copyright": "Copyright of the artist, artist's estate, or assignees",
+     "rights_type": "Public Domain",
+     "image_width": 5370,
+     "image_height": 4501,
+     "image": "valid",
+     "Rights_Image_Display": "Full"
+    }
+   },
+   {
+    "_source": {
+     "id": 56791,
+     "title": "Boat and Ship",
+     "classification": "Prints",
+     "dated": "1920–63",
+     "accession_number": "P.13, 061",
+     "artist": "Philip Kappel",
+     "rights_type": "Public Domain",
+     "image": "invalid"
+    }
+   },
+   {
+    "_source": {
+     "id": 54410,
+     "title": "The Phantom Ship",
+     "classification": "Prints",
+     "dated": "1873",
+     "accession_number": "P.3, 037",
+     "artist": "Théophile Narcisse Chauvel; after Charles Meryon",
+     "rights_type": "Public Domain",
+     "image": "invalid"
+    }
+   }
+  ]
+ }
+}

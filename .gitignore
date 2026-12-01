@@ -1,0 +1,91 @@
+node_modules/
+.next/
+.expo/
+out/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+evidencia/
+.puerta/
+.datos/
+.worktrees/
+.lighthouseci/
+.herramientas/
+local/datos/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Lo genera next build; las reglas del proyecto están en CLAUDE.md
+AGENTS.md
+
+# Secretos
+.env
+.env.*
+!.env.ejemplo
+*.pem
+*.key
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Motor de contenido
+contenido/.venv/
+contenido/datos/
+
+# Cloudflare local
+.dev.vars
+.wrangler/
+
+# Contenido generado (vive en esta PC y en su respaldo; respuestas.json nunca debe publicarse)
+contenido/export/
+public/rooms/
+public/pieces/
+public/styles/
+public/carteles/
+# Blog: lo genera scripts/blog-publico.mjs desde contenido/blog/ (esa sí va en git)
+public/blog/
+public/data/salas.json
+public/data/piezas.json
+public/data/estilos.json
+evidencia/
+# Pesados de entregables (23-nov-2026): modelos 3D que se regeneran con souvenirs-3d/fuente/modelar.py y videos del
+# pitch (95 + 296 MB). Viven solo en la carpeta; git guarda las fuentes, los PDF y las propuestas.
+entregables/**/*.stl
+entregables/**/*.3mf
+entregables/**/*.mp4
+entregables/**/*.webm
+
+# Mediciones locales
+.lighthouseci/
+# Salida del servidor MCP de Playwright (instantáneas, capturas y registros de pruebas a mano)
+.playwright-mcp/
+
+# Generados del cine y de Python
+public/data/cine.json
+__pycache__/
+
+# Configuración local del asistente de código
+.claude/skills/
+.claude/agents
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Entregables pesados (imágenes y videos que se regeneran): viven solo en esta PC, no en git.
+entregables/kit-redes/por-red/
+entregables/kit-redes/portadas/
+entregables/kit-redes/publicaciones/
+entregables/video-presentacion/
+entregables/video-presentacion-vertical/
+
+# Repo público del museo (github.com/agentfieldtrip/agent-field-trip): tiene su propio git.
+/publico/

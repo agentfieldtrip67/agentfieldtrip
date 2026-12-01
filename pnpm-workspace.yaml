@@ -1,0 +1,12 @@
+# Solo se instalan versiones con al menos 14 días de publicadas (en minutos).
+minimumReleaseAge: 20160
+minimumReleaseAgeExclude:
+  - next
+  - eslint-config-next
+
+# Únicos paquetes que pueden correr scripts al instalarse.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  workerd: true

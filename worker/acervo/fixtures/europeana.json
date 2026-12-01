@@ -1,0 +1,185 @@
+{
+ "success": true,
+ "totalResults": 47372,
+ "items": [
+  {
+   "completeness": 5,
+   "country": [
+    "Germany"
+   ],
+   "dataProvider": [
+    "Museum of Arts and Crafts, Hamburg"
+   ],
+   "dcCreator": [
+    "Unbekannt",
+    "Unbekannt"
+   ],
+   "edmDatasetName": [
+    "2048429_Ag_DE_DDB_MKG"
+   ],
+   "edmIsShownAt": [
+    "http://sammlungonline.mkg-hamburg.de/de/object/120.+Japanese+Ship./P1984.471/dc00040111"
+   ],
+   "edmIsShownBy": [
+    "http://resources.digicult-museen.net/dam/provided_image/m57d2f024162bc"
+   ],
+   "edmPreview": [
+    "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fdigicult-web.digicult-verbund.de%2Fentity-resources%2Fimages%2Fdigicult-web-mkg%2F1%2FP1984.471.jpg&type=IMAGE"
+   ],
+   "europeanaCollectionName": [
+    "2048429_Ag_DE_DDB_MKG"
+   ],
+   "europeanaCompleteness": 5,
+   "id": "/2048429/item_WSGYEFRCK2W2DHVZZK4DSFVUX2ABMJ6R",
+   "index": 0,
+   "language": [
+    "de"
+   ],
+   "previewNoDistribute": false,
+   "provider": [
+    "German Digital Library"
+   ],
+   "rights": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "score": 29.47163,
+   "timestamp": 1788046852963,
+   "timestamp_created": "2016-07-04T12:58:37.404Z",
+   "timestamp_created_epoch": 1467637117404,
+   "timestamp_update": "2016-10-04T07:01:21.747Z",
+   "timestamp_update_epoch": 1475564481747,
+   "title": [
+    "120. Japanese Ship.",
+    "120. Japanese Ship."
+   ],
+   "type": "IMAGE",
+   "ugc": [
+    false
+   ]
+  },
+  {
+   "completeness": 5,
+   "country": [
+    "Austria"
+   ],
+   "dataProvider": [
+    "The Albertina Museum"
+   ],
+   "dcCreator": [
+    "RichardHouston",
+    "https://d-nb.info/gnd/118977350",
+    "RobertSayer"
+   ],
+   "dcLanguage": [
+    "de",
+    "de"
+   ],
+   "edmDatasetName": [
+    "15508_Ag_AT_Kulturpool_albertina"
+   ],
+   "edmIsShownAt": [
+    "https://sammlungenonline.albertina.at/objects/535728"
+   ],
+   "edmIsShownBy": [
+    "https://sammlungenonline.albertina.at/internal/media/dispatcher/351779"
+   ],
+   "edmPreview": [
+    "https://api.europeana.eu/thumbnail/v2/url.json?uri=https%3A%2F%2Fsammlungenonline.albertina.at%2Finternal%2Fmedia%2Fdispatcher%2F351779&type=IMAGE"
+   ],
+   "europeanaCollectionName": [
+    "15508_Ag_AT_Kulturpool_albertina"
+   ],
+   "europeanaCompleteness": 5,
+   "id": "/15508/https___id_kulturpool_at_ec5804ed_f8b9_40e1_a063_3522fc2bd8db_cho",
+   "index": 0,
+   "language": [
+    "de"
+   ],
+   "previewNoDistribute": false,
+   "provider": [
+    "Kulturpool"
+   ],
+   "rights": [
+    "http://creativecommons.org/publicdomain/mark/1.0/"
+   ],
+   "score": 28.601542,
+   "timestamp": 1788004771971,
+   "timestamp_created": "2026-08-19T11:35:43.075Z",
+   "timestamp_created_epoch": 1787139343075,
+   "timestamp_update": "2026-08-19T11:35:43.075Z",
+   "timestamp_update_epoch": 1787139343075,
+   "title": [
+    "A ship wreck; A ship on fire"
+   ],
+   "type": "IMAGE",
+   "ugc": [
+    false
+   ]
+  },
+  {
+   "completeness": 10,
+   "country": [
+    "Sweden"
+   ],
+   "dataProvider": [
+    "Swedish National Heritage Board"
+   ],
+   "dcLanguage": [
+    "swe",
+    "sv"
+   ],
+   "edmDatasetName": [
+    "2020702_Ag_EU_CARARE_SNHB"
+   ],
+   "edmIsShownAt": [
+    "http://www.fmis.raa.se/cocoon/fornsok/search.html?tab=3&page=1&objektid=10010600150001"
+   ],
+   "edmIsShownBy": [
+    "http://www.fmis.raa.se/fmis/bilder/01/0136/106/dokument/106-0015-01-D.jpg"
+   ],
+   "edmPlaceLatitude": [
+    "61.0",
+    "58.89333",
+    "58.77105"
+   ],
+   "edmPlaceLongitude": [
+    "15.0",
+    "18.131601",
+    "16.869507"
+   ],
+   "edmPreview": [
+    "https://api.europeana.eu/thumbnail/v2/url.json?uri=http%3A%2F%2Fwww.fmis.raa.se%2Ffmis%2Fbilder%2F01%2F0136%2F106%2Fdokument%2F106-0015-01-D.jpg&type=TEXT"
+   ],
+   "europeanaCollectionName": [
+    "2020702_Ag_EU_CARARE_SNHB"
+   ],
+   "europeanaCompleteness": 10,
+   "id": "/2020702/raa_fmi_10010600150001",
+   "index": 0,
+   "language": [
+    "sv"
+   ],
+   "previewNoDistribute": false,
+   "provider": [
+    "CARARE"
+   ],
+   "rights": [
+    "http://creativecommons.org/publicdomain/mark/1.0/"
+   ],
+   "score": 28.38789,
+   "timestamp": 1787939292962,
+   "timestamp_created": "2017-05-18T12:54:53.392Z",
+   "timestamp_created_epoch": 1495112093392,
+   "timestamp_update": "2020-01-17T19:11:42.540Z",
+   "timestamp_update_epoch": 1579288302540,
+   "title": [
+    "Ship",
+    "Sjömärke"
+   ],
+   "type": "TEXT",
+   "ugc": [
+    false
+   ]
+  }
+ ]
+}

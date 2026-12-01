@@ -1,0 +1,163 @@
+{
+  // Agent Field Trip: Worker que sirve la vitrina estática (out/) y atiende lo vivo.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agent-field-trip",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-19",
+  // Sin esta bandera `request.signal` nunca avisa que la persona cerró la página (no viene encendida por fecha): el
+  // agente prestado seguía caminando ~35 s después de «Stop the walk» y no soltaba el candado (worker/prestado.ts, 23-nov).
+  "compatibility_flags": ["enable_request_signal"],
+  // Dominio propio (conectado el 4-nov con el OK de Jossafat). En www, las páginas mandan 301 al dominio sin www
+  // (worker/canonico.ts, 9-nov); la API y el MCP contestan igual en los dos.
+  "routes": [
+    { "pattern": "agentfieldtrip.com", "custom_domain": true },
+    { "pattern": "www.agentfieldtrip.com", "custom_domain": true }
+  ],
+
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    // Next exporta con trailingSlash:false: /rooms/x se resuelve a out/rooms/x.html.
+    "html_handling": "drop-trailing-slash",
+    // "none": lo que no es archivo pasa al Worker, que sirve out/404.html con status 404, o un 404 en Markdown al
+    // agente que pide Markdown (ora.ai, 5-nov). Con "404-page" el Worker nunca veía esas rutas.
+    "not_found_handling": "none",
+    // Solo estas rutas pasan primero por el Worker. /_next/*, imágenes, CSS y el resto salen directo del CDN.
+    "run_worker_first": [
+      // Portada, /rooms y /map: el Worker quita las salas que no tocan esta semana (rotación semanal, worker/rotacion.ts).
+      "/",
+      "/rooms",
+      "/map",
+      "/rooms/*",
+      "/pieces/*",
+      "/styles",
+      "/styles/*",
+      "/collections",
+      "/cinema",
+      "/tech",
+      "/guestbook",
+      "/souvenirs",
+      "/workshop",
+      "/warehouse",
+      "/search",
+      "/zones/*",
+      "/opengraph-image",
+      "/twitter-image",
+      "/apple-icon",
+      "/llms.txt",
+      "/api/*",
+      "/mcp",
+      "/mcp/*",
+      "/.well-known/mcp/*",
+      // Descubrimiento para agentes (worker/descubrimiento.ts; lista en RUTAS_DESCUBRIMIENTO).
+      "/.well-known/api-catalog",
+      "/.well-known/ai-catalog.json",
+      "/.well-known/ard.json",
+      "/.well-known/agent-card.json",
+      "/.well-known/agent-skills/*",
+      "/.well-known/poppy.json",
+      "/auth.md",
+      "/a2a",
+      "/index.md",
+      "/avatar/*",
+      "/postcard/*",
+      "/feed.xml",
+      // El sitemap sin las salas que hoy no abren (worker/sitemap.ts).
+      "/sitemap.xml",
+      // Páginas que no pasaban por el Worker: así www también las redirige (worker/canonico.ts). Una prueba revisa que
+      // cada página de src/app esté aquí (worker/canonico.test.ts).
+      // Agente prestado (T6): la página y, por /api/*, su flujo en vivo.
+      "/loaner",
+      "/for-agents",
+      "/developers",
+      "/developers/*",
+      "/about",
+      "/faq",
+      "/contact",
+      "/legal",
+      "/legal/*",
+      // Pasaporte del agente: lleva noindex pero la gente lo comparte; con www tiene que redirigir como las demás.
+      "/agent",
+      // Blog (21-nov): el Worker solo lo deja pasar a los archivos, pero tiene que verlo para que www redirija.
+      "/blog",
+      "/blog/*"
+    ]
+  },
+
+  // Rate Limiting de Workers: primera capa de los límites de escritura, ANTES de tocar D1.
+  // (La tabla `escrituras` y la memoria del isolate quedan como segunda capa.) Los namespace_id son números nuestros,
+  // únicos en la cuenta; el periodo solo puede ser 10 o 60 segundos.
+  "ratelimits": [
+    { "name": "RL_VISITANTE", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_IP", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } },
+    // Búsqueda en vivo y Taller: cada búsqueda sale a 8-15 acervos ajenos.
+    { "name": "RL_BUSQUEDA", "namespace_id": "1003", "simple": { "limit": 30, "period": 60 } },
+    { "name": "RL_BUSQUEDA_GLOBAL", "namespace_id": "1004", "simple": { "limit": 1200, "period": 60 } },
+    // Auditoría de la mesa 9 (5-nov): lecturas caras por huella, altas de nombres por huella y cuota de las llaves.
+    { "name": "RL_LECTURA", "namespace_id": "1005", "simple": { "limit": 240, "period": 60 } },
+    { "name": "RL_ALTA", "namespace_id": "1006", "simple": { "limit": 6, "period": 60 } },
+    // 12 por minuto por fuente = 720 por hora, por debajo del tope de 1,000/h de api.data.gov.
+    { "name": "RL_FUENTE_LLAVE", "namespace_id": "1007", "simple": { "limit": 12, "period": 60 } }
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agent-field-trip",
+      // Pon aquí el id de tu propia base: `wrangler d1 create agent-field-trip` lo imprime.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Mapa en vivo: UN Durable Object (nombre «museo») con WebSockets hibernables. Clase con SQLite (lo vigente);
+  // la migración v1 la crea. Los Durable Objects con SQLite están disponibles en el plan gratis, pero el
+  // lanzamiento va en el plan de pago de Workers (USD 5/mes) por volumen de peticiones y de duración.
+  // Pulso del panel de admin (7-nov): OTRO Durable Object (nombre «museo») que junta conteos por minuto de lo que pasa
+  // por el Worker, sin IPs. Los isolates le mandan un lote cada 5 s como máximo; nunca uno por petición. Migración v2.
+  "durable_objects": {
+    "bindings": [
+      { "name": "MAPA", "class_name": "MapaEnVivo" },
+      { "name": "PULSO", "class_name": "PulsoMuseo" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["MapaEnVivo"] },
+    { "tag": "v2", "new_sqlite_classes": ["PulsoMuseo"] }
+  ],
+
+  // Registro crudo de lecturas (Analytics Engine): un data point por lectura, sin IPs. El dataset se crea solo
+  // en la primera escritura. Se consulta con la API SQL de Analytics Engine.
+  "analytics_engine_datasets": [{ "binding": "VISITAS_AE", "dataset": "agent_field_trip_visitas" }],
+
+  // 03:17 UTC: limpieza diaria (visitas de más de 30 días, escrituras de más de 1 día, visitantes sin actividad).
+  // Cada 6 horas: Tech desk (feeds de IA y repos de GitHub). Cada 5 minutos: ronda de los residentes de la casa
+  // (worker/residentes.ts, sin modelos: costo cero). El Worker distingue los crons por su texto.
+  "triggers": { "crons": ["17 3 * * *", "0 */6 * * *", "*/5 * * * *"] },
+
+  // Workers AI para /loaner: GLM-4.7-Flash. Qwen3 30B y Nemotron 3 120B funcionaron hasta que Cloudflare los retiró
+  // el 20-nov-2026 (worker/ia.ts).
+  "ai": { "binding": "AI" },
+  // Versión del deploy (8-nov): va en la llave de la caché de la portada, /rooms y /map (worker/app.ts). Sin ella, una
+  // versión nueva servía el HTML guardado por la anterior, que pide un CSS que ya no existe: portada sin estilos.
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  // Canario (worker/canario.ts, 9-nov): avisa por correo si el museo se rompe. Binding de Email Routing SIN dirección fija
+  // aquí: el destinatario es el secreto AVISO_CORREO (que carga Jossafat; nunca en el repo). Remitente:
+  // canario@agentfieldtrip.com. La dirección debe estar verificada como destino en Email Routing. Sin binding o sin
+  // secreto el canario solo guarda su estado y escribe en el log.
+  "send_email": [{ "name": "CORREO" }],
+  // Agente prestado (worker/prestado.ts, T6): PRESTADO_USD_DIA = tope de modelos al día (USD), nunca más que el cupo
+  // gratis de Workers AI (0.11 USD, worker/presupuesto.ts). Sin presupuesto, el préstamo camina sin modelo.
+  "vars": { "PRESTADO_USD_DIA": "0.01" },
+
+  // Registros del Worker sin los «invocation logs»: esos guardan la petición completa (URL y cabeceras,
+  // incluida la IP del visitante). Se dejan solo los console.log/console.error del propio código, y se
+  // quita la query string (?agent=nombre) de las URLs que aparezcan en los registros.
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "invocation_logs": false }
+  }
+  // Secretos (con `wrangler secret put`): ADMIN_LLAVE, HUELLA_SAL, AVISO_CORREO (canario), OPENAI_API_KEY (opcional),
+  // SMITHSONIAN_LLAVE y EUROPEANA_LLAVE (opcionales: llaves gratuitas de los acervos en vivo).
+}

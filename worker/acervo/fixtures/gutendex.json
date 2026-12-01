@@ -1,0 +1,115 @@
+{
+ "count": 545,
+ "results": [
+  {
+   "id": 1212,
+   "title": "Love and Freindship [sic]",
+   "authors": [
+    {
+     "name": "Austen, Jane",
+     "birth_year": 1775,
+     "death_year": 1817
+    }
+   ],
+   "editors": [],
+   "translators": [],
+   "subjects": [
+    "England -- Social life and customs -- 18th century -- Fiction",
+    "Epistolary fiction",
+    "Essays"
+   ],
+   "bookshelves": [
+    "Category: British Literature",
+    "Category: Essays, Letters & Speeches",
+    "Category: Humour"
+   ],
+   "languages": [
+    "en"
+   ],
+   "copyright": false,
+   "media_type": "Text",
+   "formats": {
+    "text/html": "https://www.gutenberg.org/ebooks/1212.html.images",
+    "application/epub+zip": "https://www.gutenberg.org/ebooks/1212.epub3.images",
+    "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/1212.kf8.images",
+    "application/rdf+xml": "https://www.gutenberg.org/ebooks/1212.rdf",
+    "image/jpeg": "https://www.gutenberg.org/cache/epub/1212/pg1212.cover.medium.jpg",
+    "application/octet-stream": "https://www.gutenberg.org/cache/epub/1212/pg1212-h.zip",
+    "text/plain; charset=utf-8": "https://www.gutenberg.org/ebooks/1212.txt.utf-8",
+    "text/plain; charset=us-ascii": "https://www.gutenberg.org/files/1212/1212-0.txt"
+   },
+   "download_count": 15438
+  },
+  {
+   "id": 22541,
+   "title": "The Misplaced Battleship",
+   "authors": [
+    {
+     "name": "Harrison, Harry",
+     "birth_year": 1925,
+     "death_year": 2012
+    }
+   ],
+   "editors": [],
+   "translators": [],
+   "subjects": [
+    "Criminals -- Fiction",
+    "DiGriz, James Bolivar (Fictitious character) -- Fiction",
+    "Police -- Fiction"
+   ],
+   "bookshelves": [
+    "Category: Adventure",
+    "Category: Crime, Thrillers and Mystery",
+    "Category: Science-Fiction & Fantasy"
+   ],
+   "languages": [
+    "en"
+   ],
+   "copyright": false,
+   "media_type": "Text",
+   "formats": {
+    "text/html": "https://www.gutenberg.org/ebooks/22541.html.images",
+    "application/epub+zip": "https://www.gutenberg.org/ebooks/22541.epub3.images",
+    "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/22541.kf8.images",
+    "application/octet-stream": "https://www.gutenberg.org/files/22541/22541-page-images/p069.png",
+    "application/rdf+xml": "https://www.gutenberg.org/ebooks/22541.rdf",
+    "image/jpeg": "https://www.gutenberg.org/cache/epub/22541/pg22541.cover.medium.jpg",
+    "text/plain; charset=utf-8": "https://www.gutenberg.org/ebooks/22541.txt.utf-8",
+    "text/plain; charset=us-ascii": "https://www.gutenberg.org/files/22541/22541.txt"
+   },
+   "download_count": 12574
+  },
+  {
+   "id": 15381,
+   "title": "Victorian Short Stories: Stories of Courtship",
+   "authors": [],
+   "editors": [],
+   "translators": [],
+   "subjects": [
+    "Courtship -- Fiction",
+    "Short stories"
+   ],
+   "bookshelves": [
+    "Category: British Literature",
+    "Category: Romance",
+    "Category: Short Stories"
+   ],
+   "languages": [
+    "en"
+   ],
+   "copyright": false,
+   "media_type": "Text",
+   "formats": {
+    "text/html": "https://www.gutenberg.org/ebooks/15381.html.images",
+    "application/epub+zip": "https://www.gutenberg.org/ebooks/15381.epub3.images",
+    "application/x-mobipocket-ebook": "https://www.gutenberg.org/ebooks/15381.kf8.images",
+    "application/rdf+xml": "https://www.gutenberg.org/ebooks/15381.rdf",
+    "image/jpeg": "https://www.gutenberg.org/cache/epub/15381/pg15381.cover.medium.jpg",
+    "application/octet-stream": "https://www.gutenberg.org/files/15381/15381-8.zip",
+    "text/plain; charset=utf-8": "https://www.gutenberg.org/ebooks/15381.txt.utf-8",
+    "text/plain; charset=us-ascii": "https://www.gutenberg.org/files/15381/15381-8.txt"
+   },
+   "download_count": 9089
+  }
+ ]
+}

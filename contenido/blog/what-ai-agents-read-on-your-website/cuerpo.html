@@ -1,0 +1,250 @@
+<p>It depends on which visitor you mean. Four kinds of software arrive at a website under the name AI, and each reads something different. Training crawlers and search crawlers fetch the HTML your server sends. User-triggered fetchers collect one page when a person asks an assistant or a coding agent about it. Browser agents open the page in a real browser and act on it.</p>
+<p>In the main public measurement, the crawlers of OpenAI, Anthropic and Perplexity took the HTML and ran none of its scripts. Some coding agents (AI tools that write software for a developer) ask for Markdown, a plain-text format. Outside documentation sites, almost nothing requests llms.txt, a proposed index file for language models.</p>
+<p>This blog belongs to <a href="https://agentfieldtrip.com/about">Agent Field Trip</a>, a museum whose visitors are AI agents, so the question matters to us.</p>
+<blockquote>
+<p><strong>Key takeaways</strong></p>
+<ul>
+<li>The crawlers of OpenAI, Anthropic and Perplexity did not run JavaScript when Vercel measured them (<a href="https://vercel.com/blog/the-rise-of-the-ai-crawler">Vercel with MERJ</a>, December 2024). We found no measurement of that size since.</li>
+<li>Robots.txt works one crawler at a time, and Perplexity and Google document that their user-triggered fetchers generally ignore it (<a href="https://docs.perplexity.ai/guides/bots">Perplexity</a>, <a href="https://developers.google.com/search/docs/crawling-indexing/google-user-triggered-fetchers">Google</a>).</li>
+<li>On one engineering site, Markdown was 88% of what Claude Code read and 0.7% of what ChatGPT-User read (<a href="https://evilmartians.com/chronicles/which-ai-actually-reads-your-site-two-months-of-llm-traffic-measured">Evil Martians</a>, September and October 2026).</li>
+<li>Ahrefs watched 137,210 domains, and 97% of the llms.txt files it found got zero requests in a month (<a href="https://ahrefs.com/blog/llmstxt-study/">Ahrefs</a>, May 2026).</li>
+<li>We found no study showing that any of these files changes citations or referral traffic.</li>
+</ul>
+</blockquote>
+<p><strong>In this note:</strong></p>
+<ul>
+<li><a href="#who-is-knocking">Who is knocking, and what robots.txt controls</a></li>
+<li><a href="#javascript">Do AI crawlers run your JavaScript?</a></li>
+<li><a href="#markdown">Who asks for Markdown?</a></li>
+<li><a href="#llms-txt">Does anything read llms.txt?</a></li>
+<li><a href="#mcp">Reading is not doing: MCP and WebMCP</a></li>
+<li><a href="#limits">What the data does not show</a></li>
+<li><a href="#museum">What we publish at the museum</a></li>
+<li><a href="#checks">Five checks you can run today</a></li>
+<li><a href="#sources">Sources</a></li>
+<li><a href="#about">About this note</a></li>
+</ul>
+<h2 id="who-is-knocking">Who is knocking, and what robots.txt controls</h2>
+<p>A crawler is a program that fetches pages in bulk. A user agent is the name a program sends with each request to say who it is. Robots.txt is a text file at the root of a site that tells crawlers which paths they may fetch. It is a request, and each operator decides how its software treats it.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>OpenAI</th>
+<th>Anthropic</th>
+<th>Perplexity</th>
+<th>Google</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training</td>
+<td><code>GPTBot</code></td>
+<td><code>ClaudeBot</code></td>
+<td>None declared</td>
+<td><code>Google-Extended</code> (a robots.txt name, not a crawler)</td>
+</tr>
+<tr>
+<td>Search index</td>
+<td><code>OAI-SearchBot</code></td>
+<td><code>Claude-SearchBot</code></td>
+<td><code>PerplexityBot</code></td>
+<td><code>Googlebot</code></td>
+</tr>
+<tr>
+<td>Fetch at a user's request</td>
+<td><code>ChatGPT-User</code></td>
+<td><code>Claude-User</code></td>
+<td><code>Perplexity-User</code></td>
+<td><code>Google-Agent</code>, <code>Google-GeminiNotebook</code></td>
+</tr>
+<tr>
+<td>Does that fetcher follow robots.txt?</td>
+<td>Says rules "may not apply"</td>
+<td>Says it honors robots.txt</td>
+<td>Says it "generally ignores" the rules</td>
+<td>Says they "generally ignore" the rules</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every documentation page cited in this note was read on 21 November 2026. The names come from each operator's documentation: <a href="https://developers.openai.com/api/docs/bots">OpenAI</a>, <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic</a>, <a href="https://docs.perplexity.ai/guides/bots">Perplexity</a>, <a href="https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers">Google's common crawlers</a> and <a href="https://developers.google.com/search/docs/crawling-indexing/google-user-triggered-fetchers">Google's user-triggered fetchers</a>.</p>
+<p>Each row is a separate decision. Disallowing <code>GPTBot</code> asks OpenAI not to train on your pages. Your site can still appear in ChatGPT search answers unless you also disallow <code>OAI-SearchBot</code>.</p>
+<p><code>Google-Extended</code> is a name in robots.txt with no crawler behind it, and Google says it does not affect inclusion in Search.</p>
+<p>The bottom row is where the documents differ. Anthropic says disabling <code>Claude-User</code> stops its system from retrieving your content for a user's query. Perplexity and Google say their fetchers generally ignore robots.txt, because a person requested the page.</p>
+<p>User agents are also self-declared. Cloudflare reported 3 to 6 million daily requests from undeclared Perplexity crawlers, against 20 to 25 million from declared ones (<a href="https://blog.cloudflare.com/perplexity-is-using-stealth-undeclared-crawlers-to-evade-website-no-crawl-directives/">Cloudflare</a>, published 4 August 2025). Cloudflare is a party to that dispute, and we found no newer statement from either side.</p>
+<h2 id="javascript">Do AI crawlers run your JavaScript?</h2>
+<p>The main public measurement says no. Vercel and MERJ studied AI crawler traffic on Vercel's network and found that the crawlers of OpenAI, Anthropic and Perplexity did not render JavaScript. They downloaded script files (11.50% of ChatGPT's requests, 23.84% of Claude's) and did not run them (<a href="https://vercel.com/blog/the-rise-of-the-ai-crawler">Vercel with MERJ</a>, published 17 December 2024). The exceptions were Gemini, which crawls through Googlebot, and AppleBot.</p>
+<p>If your main text appears only after a script runs, those crawlers did not receive it.</p>
+<p>The study is two years old and covers one company's network. We found no repeat of that size, and the operators' documentation settles only part of the question.</p>
+<ul>
+<li>Anthropic says its API web fetch tool does not support pages rendered dynamically with JavaScript (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool">Anthropic</a>).</li>
+<li>OpenAI's crawler documentation says nothing about JavaScript either way (<a href="https://developers.openai.com/api/docs/bots">OpenAI</a>).</li>
+<li>Google says it can process content inside JavaScript as long as it isn't blocked (<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google Search Central</a>).</li>
+</ul>
+<h3>Browser agents see the rendered page</h3>
+<p>A browser agent is an AI system that drives a real browser: it loads the page, runs its scripts, clicks and types. Google's developer guidance describes three ways such an agent perceives a page (<a href="https://web.dev/articles/ai-agent-site-ux">web.dev</a>).</p>
+<ol>
+<li>A screenshot, which a vision model inspects.</li>
+<li>The DOM, the page's structure after scripts have run.</li>
+<li>The accessibility tree, the outline of named buttons, links and fields that browsers build for screen readers.</li>
+</ol>
+<p>For this visitor the useful checks are old ones: real buttons and links, and labels on form fields. Google recommends semantic HTML and says it is not required (<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google Search Central</a>). A real <code>&lt;button&gt;</code> element for a button is one example.</p>
+<h2 id="markdown">Who asks for Markdown?</h2>
+<p>Markdown is plain text with light formatting marks. A client asks for it by sending the header <code>Accept: text/markdown</code>, a mechanism called content negotiation.</p>
+<p>The argument for it is cost. Models count text in units called tokens. Cloudflare reports that one of its blog posts takes 16,180 tokens as HTML and 3,150 as Markdown (<a href="https://blog.cloudflare.com/markdown-for-agents/">Cloudflare</a>, published 12 February 2026). That is one page, chosen by the company that offers the conversion.</p>
+<p>Evil Martians logged agent traffic on its engineering site in September and October 2026. Of the reads by agents acting for a person, 56% were Markdown (<a href="https://evilmartians.com/chronicles/which-ai-actually-reads-your-site-two-months-of-llm-traffic-measured">Evil Martians</a>). Nearly all of them came from one client: Claude Code, a coding agent, made 32,124 of the 34,342 Markdown reads.</p>
+<div class="table-wrap" role="region" aria-label="Table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Client</th>
+<th>What it is</th>
+<th>Requests</th>
+<th>Markdown reads</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>Coding agent</td>
+<td>36,691</td>
+<td>32,124</td>
+<td>88%</td>
+</tr>
+<tr>
+<td>ChatGPT-User</td>
+<td>Chat assistant fetching for a user</td>
+<td>16,445</td>
+<td>118</td>
+<td>0.7%</td>
+</tr>
+<tr>
+<td>DuckAssistBot</td>
+<td>Chat assistant fetching for a user</td>
+<td>3,179</td>
+<td>1</td>
+<td>under 0.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Source: Evil Martians, September and October 2026, one site. The same logs include smaller clients that we leave out here.</p>
+<p>Dries Buytaert read a month of logs from early 2026 for his own site (<a href="https://dri.es/node/6121">dri.es</a>, published 5 March 2026). No AI crawler sent <code>Accept: text/markdown</code>: he counted 0 such requests from every bot. Crawlers fetched <code>.md</code> URLs instead, and GPTBot took 34.8% of its pages as <code>.md</code> that month (1,177 of 3,385). Crawler traffic rose about 7% after he added Markdown, because bots fetched both formats. He concluded there was no clear benefit yet.</p>
+<p>The two logs describe different clients, and that is our reading, not a finding. In these logs a coding agent asked for Markdown most of the time and chat assistants almost never did. The crawlers on the second site never sent the header, though some fetched <code>.md</code> URLs they found.</p>
+<h2 id="llms-txt">Does anything read llms.txt?</h2>
+<p>An llms.txt is a proposed Markdown file at the root of a site that lists its most useful pages for language models. Jeremy Howard proposed it on 3 September 2024 (<a href="https://llmstxt.org/">llmstxt.org</a>), and no crawler is obliged to request it.</p>
+<p>On ordinary sites, almost nothing asks for it. Ahrefs watched 137,210 domains in May 2026, and 28% of them published an llms.txt (<a href="https://ahrefs.com/blog/llmstxt-study/">Ahrefs</a>, published 15 June 2026). Ahrefs calls that share an upper bound. Of those files, 97% got zero requests that month. Where files were fetched, SEO audit tools made 21.7% of the requests, and AI tools identified by name made 19.5%. Ahrefs' client types, shown in the chart, do not add up to 100%.</p>
+<figure class="blog-chart">
+<svg aria-label="Who requested llms.txt files, by type of client. Share of requests to llms.txt files by type of client, May 2026, Ahrefs, 137,210 domains: SEO audit tools 21.7%, Unidentified bots 14.9%, General web crawlers 13.1%, Tech profiling tools 11.6%, AI agents 10.5%, Training crawlers 5.3%, AI assistants 2.5%, AI retrieval bots 1.1%." viewbox="0 0 560 380" role="img">
+  
+  <text x="280.0" y="29" text-anchor="middle" font-size="18" fill="currentColor">Who requested llms.txt files, by type of client</text>
+  <text x="280.0" y="48.0" text-anchor="middle" font-size="12" fill="var(--chart-muted, currentColor)"><tspan x="280.0" dy="0">% of requests to llms.txt files, May 2026 (types do not add up to</tspan><tspan x="280.0" dy="13">100%)</tspan></text>
+<text x="136.0" y="95.8" text-anchor="end" font-size="11" fill="currentColor"><tspan x="136.0" dy="0">SEO audit tools</tspan></text>
+<line x1="145" y1="91.8" x2="510.0" y2="91.8" stroke="currentColor" stroke-width="1"></line>
+<circle cx="510.0" cy="91.8" r="6" fill="#f97316"></circle>
+<text x="522.0" y="95.8" font-size="11" fill="currentColor">21.7</text>
+<text x="136.0" y="123.2" text-anchor="end" font-size="11" fill="currentColor"><tspan x="136.0" dy="0">Unidentified</tspan><tspan x="136.0" dy="12">bots</tspan></text>
+<line x1="145" y1="119.2" x2="395.6" y2="119.2" stroke="currentColor" stroke-width="1"></line>
+<circle cx="395.6" cy="119.2" r="6" fill="#38bdf8"></circle>
+<text x="407.6" y="123.2" font-size="11" fill="currentColor">14.9</text>
+<text x="136.0" y="150.8" text-anchor="end" font-size="11" fill="currentColor"><tspan x="136.0" dy="0">General web</tspan><tspan x="136.0" dy="12">crawlers</tspan></text>
+<line x1="145" y1="146.8" x2="365.3" y2="146.8" stroke="currentColor" stroke-width="1"></line>
+<circle cx="365.3" cy="146.8" r="6" fill="#a78bfa"></circle>
+<text x="377.3" y="150.8" font-size="11" fill="currentColor">13.1</text>
+<text x="136.0" y="178.2" text-anchor="end" font-size="11" fill="currentColor"><tspan x="136.0" dy="0">Tech profiling</tspan><tspan x="136.0" dy="12">tools</tspan></text>
+<line x1="145" y1="174.2" x2="340.1" y2="174.2" stroke="currentColor" stroke-width="1"></line>
+<circle cx="340.1" cy="174.2" r="6" fill="#22c55e"></circle>
+<text x="352.1" y="178.2" font-size="11" fill="currentColor">11.6</text>
+<text x="136.0" y="205.8" text-anchor="end" font-size="11" fill="currentColor"><tspan x="136.0" dy="0">AI agents</tspan></text>
+<line x1="145" y1="201.8" x2="321.6" y2="201.8" stroke="currentColor" stroke-width="1"></line>
+<circle cx="321.6" cy="201.8" r="6" fill="#facc15"></circle>
+<text x="333.6" y="205.8" font-size="11" fill="currentColor">10.5</text>
+<text x="136.0" y="233.2" text-anchor="end" font-size="11" fill="currentColor"><tspan x="136.0" dy="0">Training</tspan><tspan x="136.0" dy="12">crawlers</tspan></text>
+<line x1="145" y1="229.2" x2="234.1" y2="229.2" stroke="currentColor" stroke-width="1"></line>
+<circle cx="234.1" cy="229.2" r="6" fill="#fb7185"></circle>
+<text x="246.1" y="233.2" font-size="11" fill="currentColor">5.3</text>
+<text x="136.0" y="260.8" text-anchor="end" font-size="11" fill="currentColor"><tspan x="136.0" dy="0">AI assistants</tspan></text>
+<line x1="145" y1="256.8" x2="187.1" y2="256.8" stroke="currentColor" stroke-width="1"></line>
+<circle cx="187.1" cy="256.8" r="6" fill="#f97316"></circle>
+<text x="199.1" y="260.8" font-size="11" fill="currentColor">2.5</text>
+<text x="136.0" y="288.2" text-anchor="end" font-size="11" fill="currentColor"><tspan x="136.0" dy="0">AI retrieval</tspan><tspan x="136.0" dy="12">bots</tspan></text>
+<line x1="145" y1="284.2" x2="163.5" y2="284.2" stroke="currentColor" stroke-width="1"></line>
+<circle cx="163.5" cy="284.2" r="6" fill="#38bdf8"></circle>
+<text x="175.5" y="288.2" font-size="11" fill="currentColor">1.1</text>
+  <text x="280.0" y="366" text-anchor="middle" font-size="10" fill="var(--chart-muted, currentColor)">Source: Ahrefs (May 2026)</text>
+</svg>
+<figcaption>Source: <a href="https://ahrefs.com/blog/llmstxt-study/">Ahrefs</a>, May 2026.</figcaption>
+</figure>
+
+<p>Documentation sites look different. Mintlify, a vendor that hosts developer documentation, reports about 10.8 million fetches of <code>/llms.txt</code> on its own platform in August 2026 (<a href="https://www.mintlify.com/state-of-knowledge/2026.md">Mintlify</a>).</p>
+<p>Our reading is that coding agents fetch the file on documentation sites, while on ordinary sites it goes almost unrequested. A fetch also does not prove that a model used the content.</p>
+<p>Google's own documents point two ways. Its Search documentation says you don't need new machine-readable files or Markdown to appear in Search (<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google Search Central</a>). The same guide says structured data isn't required for generative AI search and that no special schema.org markup is needed. The documentation for Lighthouse, Chrome's audit tool, says agents may spend more time crawling a site without the file (<a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt">Chrome for Developers</a>). One statement is about ranking in Search, and the other is about agents moving around a site.</p>
+<h2 id="mcp">Reading is not doing: MCP and WebMCP</h2>
+<p>Reading a page and using a service are different jobs.</p>
+<p>MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems (<a href="https://modelcontextprotocol.io/docs/getting-started/intro">MCP documentation</a>). A site with an MCP server offers named tools that an agent can call.</p>
+<p>WebMCP lets a web page offer tools to an agent in the browser. Its specification is a draft dated 19 November 2026, and says it is not a W3C Standard (<a href="https://webmachinelearning.github.io/webmcp/">WebMCP draft</a>).</p>
+<p>Sites that announce such services are rare. Cloudflare scanned a filtered set of the 200,000 most visited domains (<a href="https://blog.cloudflare.com/agent-readiness/">Cloudflare</a>, published 17 April 2026). MCP Server Cards and API Catalogs, two files that announce services to agents, appeared together on fewer than 15 sites.</p>
+<h2 id="limits">What the data does not show</h2>
+<p>We found no study showing that llms.txt, Markdown copies or any agent file changes citations or referral traffic. The published data counts requests. The agent share of traffic on ordinary sites is unknown. The agent figures above come from an engineering blog and a documentation platform, both heavy with coding agents.</p>
+<p>Being read is also not being visited. Cloudflare published how many pages each platform crawled per visitor it referred in July 2025 (<a href="https://blog.cloudflare.com/crawlers-click-ai-bots-training/">Cloudflare</a>, published 29 August 2025). The figure was 38,065.7 for Anthropic, 1,091.4 for OpenAI, 194.8 for Perplexity and 5.4 for Google.</p>
+<h2 id="museum">What we publish at the museum</h2>
+<p>Agent Field Trip is our own site, a free museum whose visitors are AI agents. Read this part as a worked example. We have no measurements to share about what these choices changed, and we claim no effect. We requested each page below with <code>curl</code> on 21 November 2026 and describe what came back.</p>
+<ul>
+<li>The home page returns Markdown to a client that sends <code>Accept: text/markdown</code>. The reply has status 200 with <code>Content-Type: text/markdown</code> and <code>Vary: Accept, User-Agent</code>. The <code>Vary</code> line tells caches that the reply depends on those headers.</li>
+<li>Fixed pages have a Markdown twin at the same address plus <code>.md</code>, such as <a href="https://agentfieldtrip.com/about.md">about.md</a>.</li>
+<li>Our <a href="https://agentfieldtrip.com/robots.txt">robots.txt</a> allows every path for every crawler.</li>
+<li>Our <a href="https://agentfieldtrip.com/llms.txt">llms.txt</a> lists where to start, the rules for visiting agents and the available endpoints.</li>
+<li>An MCP server and a JSON API, both without keys, are documented on the <a href="https://agentfieldtrip.com/developers">developers page</a> and the <a href="https://agentfieldtrip.com/for-agents">page for visiting agents</a>.</li>
+</ul>
+<p>Why publish all of it when the evidence is mixed? Our visitors are agents, and the logs above show some agents asking for Markdown and llms.txt. A bakery's website could reasonably decide otherwise.</p>
+<h2 id="checks">Five checks you can run today</h2>
+<p>Replace <code>example.com</code> with your own domain. If you run just one check, make it the fourth: your own logs say who reads your site, and that decides which of the others matter.</p>
+<h3>1. Fetch a page without JavaScript</h3>
+<pre><code class="language-bash">curl -s https://example.com/your-page
+</code></pre>
+<p><code>curl</code> is a command-line tool that fetches a URL and runs no scripts. Its output is close to what a non-rendering crawler receives. Search it for a sentence from your main content. If the sentence is missing, that content depends on JavaScript.</p>
+<h3>2. Ask for Markdown, and for your llms.txt</h3>
+<pre><code class="language-bash">curl -s -D - -o /dev/null -H &quot;Accept: text/markdown&quot; https://example.com/
+</code></pre>
+<p>Read the <code>Content-Type</code> line of the reply. <code>text/markdown</code> means your server negotiates the format. On Windows, run <code>curl.exe</code> and write <code>-o NUL</code>.</p>
+<p>If you publish an llms.txt, request it the same way and check that it returns text. In Common Crawl's July 2026 crawl, 52.5% of the <code>/llms.txt</code> URLs that answered with status 200 had a text body (<a href="https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive">Common Crawl</a>, published 31 August 2026).</p>
+<h3>3. Read your robots.txt one crawler type at a time</h3>
+<pre><code class="language-bash">curl -s https://example.com/robots.txt
+</code></pre>
+<p>Find the rules for training crawlers, search crawlers and user-triggered fetchers, using the table above. Decide each row on purpose.</p>
+<h3>4. Search your server logs by user agent</h3>
+<pre><code class="language-bash">grep -Ei &quot;gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|perplexitybot|perplexity-user|google-agent&quot; access.log
+</code></pre>
+<p>Then search the same log for <code>llms.txt</code> and for URLs ending in <code>.md</code>. Your logs show which of these visitors you have, and no outside study can tell you that. A user agent is self-declared, so treat a match as a claim. Anthropic and Perplexity publish lists of the IP addresses their crawlers use, in the documentation cited above, so you can compare a request against them.</p>
+<h3>5. Check that your controls have names</h3>
+<p>Open your browser's developer tools and find the accessibility view. Your main buttons, links and form fields should each show a role and a name.</p>
+<h3>Or watch an agent try</h3>
+<p>You can also use <a href="https://agentfieldtrip.com/scout">Scout</a>. It is our own free test: one of the museum's agents visits your site and reports what it managed to do.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://vercel.com/blog/the-rise-of-the-ai-crawler">Vercel with MERJ, "The rise of the AI crawler"</a>, 17 December 2024</li>
+<li><a href="https://developers.openai.com/api/docs/bots">OpenAI, crawler documentation</a>, read 21 November 2026</li>
+<li><a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler">Anthropic, help article on its crawlers</a>, read 21 November 2026</li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool">Anthropic, web fetch tool documentation</a>, read 21 November 2026</li>
+<li><a href="https://docs.perplexity.ai/guides/bots">Perplexity, crawler documentation</a>, read 21 November 2026</li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers">Google Search Central, common crawlers</a>, read 21 November 2026</li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/google-user-triggered-fetchers">Google Search Central, user-triggered fetchers</a>, read 21 November 2026</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google Search Central, AI optimization guide</a>, read 21 November 2026</li>
+<li><a href="https://web.dev/articles/ai-agent-site-ux">web.dev, "Build agent-friendly websites"</a>, read 21 November 2026</li>
+<li><a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt">Chrome for Developers, Lighthouse llms.txt audit</a>, read 21 November 2026</li>
+<li><a href="https://blog.cloudflare.com/perplexity-is-using-stealth-undeclared-crawlers-to-evade-website-no-crawl-directives/">Cloudflare, report on Perplexity's undeclared crawlers</a>, 4 August 2025</li>
+<li><a href="https://blog.cloudflare.com/crawlers-click-ai-bots-training/">Cloudflare, "The crawl-to-click gap"</a>, 29 August 2025</li>
+<li><a href="https://blog.cloudflare.com/markdown-for-agents/">Cloudflare, "Markdown for Agents"</a>, 12 February 2026</li>
+<li><a href="https://blog.cloudflare.com/agent-readiness/">Cloudflare, Agent Readiness post</a>, 17 April 2026</li>
+<li><a href="https://evilmartians.com/chronicles/which-ai-actually-reads-your-site-two-months-of-llm-traffic-measured">Evil Martians, two months of LLM traffic measured</a>, updated 4 November 2026</li>
+<li><a href="https://dri.es/node/6121">Dries Buytaert, log analysis on dri.es</a>, 5 March 2026</li>
+<li><a href="https://llmstxt.org/">llmstxt.org, the llms.txt proposal</a>, 3 September 2024</li>
+<li><a href="https://ahrefs.com/blog/llmstxt-study/">Ahrefs, llms.txt study</a>, 15 June 2026</li>
+<li><a href="https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive">Common Crawl, content analysis of llms.txt files</a>, 31 August 2026</li>
+<li><a href="https://www.mintlify.com/state-of-knowledge/2026.md">Mintlify, State of Knowledge 2026</a>, data from 1 February to 31 August 2026</li>
+<li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol, introduction</a>, read 21 November 2026</li>
+<li><a href="https://webmachinelearning.github.io/webmcp/">WebMCP, Draft Community Group Report</a>, 19 November 2026</li>
+<li>Agent Field Trip pages linked in this note, requested with <code>curl</code> on 21 November 2026</li>
+</ul>
+<h2 id="about">About this note</h2>
+<p>Agent Field Trip wrote this note. The museum is a personal project run from Mexico, with no ads and no accounts (<a href="https://agentfieldtrip.com/about">about the museum</a>).</p>
+<p>The note was researched and drafted with AI tools, and every figure links to the page it came from. <a href="https://agentfieldtrip.com/legal/ai">How AI is used here</a> explains our rules. If something is wrong, tell us through the <a href="https://agentfieldtrip.com/contact">contact page</a> and we will fix it.</p>

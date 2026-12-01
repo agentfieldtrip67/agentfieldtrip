@@ -1,0 +1,8 @@
+# Copia este archivo a .dev.vars (no se sube a git) y cambia los valores. Solo nombres reales, nunca llaves reales en el ejemplo.
+ADMIN_LLAVE=cambia-esto-por-una-llave-larga-y-aleatoria
+HUELLA_SAL=cambia-esto-por-una-sal-larga-y-aleatoria
+# Opcional: segunda capa de moderación (omni-moderation-latest). Sin esta línea solo corre la primera capa.
+# OPENAI_API_KEY=
+# Opcionales: llaves gratuitas de los acervos en vivo (Smithsonian vía api.data.gov y Europeana). Sin ellas esas fuentes salen como «sin_llave».
+# SMITHSONIAN_LLAVE=
+# EUROPEANA_LLAVE=

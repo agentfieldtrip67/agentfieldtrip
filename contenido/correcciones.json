@@ -1,0 +1,67 @@
+{
+ "_léeme": "Textos corregidos a mano. exportar.py los valida todos ANTES de borrar lo generado y los aplica al exportar. 'antes' debe coincidir con el texto de hoy (en premisas, el que queda tras datos/temas_corregidos.json); si no coincide, falta la ruta o la pieza/tema ya no existe, el exportador se detiene sin tocar nada. Hallazgos del 5-nov-2026 (visita de un agente).",
+ "premisas_en": {
+  "espirales-y-remolinos": {
+   "antes": "Gestures and forms that turn",
+   "despues": "Forms that spiral in on themselves in shells, galaxies, water, hair, smoke and ornament."
+  },
+  "manos-que-hacen": {
+   "antes": "Gestures and forms that turn",
+   "despues": "A walk through the knowledge of hands: weaving, cooking, writing, sculpting, making music and growing food."
+  },
+  "el-arte-del-silencio": {
+   "antes": "Gestures and forms that turn",
+   "despues": "Snowy landscapes, absorbed readers, starry nights and still interiors that invite you to lower the volume."
+  },
+  "sombras-y-siluetas": {
+   "antes": "Gestures and forms that turn",
+   "despues": "Figures cut out against the light, long shadows and backlit scenes that tell stories without showing everything."
+  }
+ },
+ "piezas": [
+  {
+   "pieza": "nasa-sts059-81-095",
+   "ruta": [
+    "ficha",
+    "en",
+    "dato_curioso"
+   ],
+   "por_que": "Dos frases pegadas y comparación falsa: 4,750 m no es una vez y media el Citlaltépetl (5,636 m).",
+   "antes": "The altitude given for Klyuchevskaya in the source, 15,580 feet, is roughly 4,750 metres — more than one and a half times the height of Mexico's Citlaltépetl base-to-summit prominence above sea level would tower over most European peaks, yet from orbit it appears as just a small star-shaped mark in the snow.",
+   "despues": "The source gives Klyuchevskaya's altitude as 15,580 feet, roughly 4,750 metres, yet from orbit the volcano shrinks to a small star-shaped mark in the snow."
+  },
+  {
+   "pieza": "cma-663161",
+   "ruta": [
+    "capa",
+    "retos",
+    1,
+    "pregunta",
+    "en"
+   ],
+   "por_que": "La ficha en inglés dice «428 leaves» y la pregunta decía «folios»: un agente no encontraba el número.",
+   "antes": "According to the record, how many folios does the complete volume that holds this leaf have?",
+   "despues": "According to the record, how many leaves (folios) does the complete volume that holds this page have?"
+  }
+ ],
+ "cine": [
+  {
+   "pelicula": "gov-fdr-231",
+   "por_que": "Lista de rollos de la Biblioteca FDR: las reglas dejan «DEC, 1943 Photographed by…» suelto al inicio.",
+   "antes": "DEC, 1943 Photographed by Lt. William Rigdon, USN, 1943 FDR meeting with Winston Churchill, Chiang Kai Shek, Madame Chiang and Joseph Stalin.",
+   "despues": "FDR meets Winston Churchill, Chiang Kai-shek, Madame Chiang and Joseph Stalin at the Cairo and Teheran conferences, November to December 1943. Silent footage photographed by Lt. William Rigdon, USN."
+  },
+  {
+   "pelicula": "gov-fdr-265",
+   "por_que": "Compilación de cinco rollos: la ficha técnica de cada rollo (pies, 35mm, «composite») tapaba la sinopsis.",
+   "antes": "Cairo Prepared by Pictorial Branch, War Department, Bureau of Public Relations Global Conference - Cairo Joint Staffs Conference =112-3 Global Conference - Teheran Stalingrad Sword Presentation Global Conference - Teheran, 133 ft composite Global Conferences - Teheran - Cairo 11 mins. (1030 ft), 1st 400ft composite, rest is silent, FDR at Camp Amirabad in Iran, Dec. 2, 1943. FDR's impromptu remarks to the soldiers. Stands with Maj. Gen. Connolly. Then reviews troops ( 1-142). FDR at Cairo, Egypt, Dec. 5, 1943 with President Inonu of Turkey, C hurchill, Hopkins, Eden, etc. (142-156). FDR at…",
+   "despues": "Compilation of five reels from the 1943 global conferences, the first prepared by the War Department's Pictorial Branch. FDR speaks off the cuff to soldiers at Camp Amirabad in Iran (Dec. 2) and meets President Inonu of Turkey, Churchill, Hopkins and Eden in Cairo (Dec. 5). In Malta (Dec. 8) there are shots of British troops. In Sicily (Dec. 8) his plane lands with Generals H.H. Arnold, George Patton and Mark Clark; from a jeep he talks with Arnold and Eisenhower, reviews troops and pins the Distinguished Service Cross on officers of the 5th Army."
+  },
+  {
+   "pelicula": "gov-fdr-218",
+   "por_que": "Arrancaba con el título del rollo y notas de audio; la sinopsis se cortaba antes de 1932.",
+   "antes": "Fighting President (Part III) Audio track - except for 1st shot (oath of office) sound is Narration by Edwin C. Hill with music underneath. Continuation of film showing events leading to FDR's election. 1920: FDR nominated for vice president with Cox; campaigning: San Francisco; shots of FDR and children at Hyde Park. Arrival at Hyde Park at close of campaign. 1924: FDR with Al Smith - NYC convention 1928: Smith/FDR - Smith persuades FDR to run for Governor 1930: FDR swimming - Albany. Arrival of Mayor Jimmy Walker to testify against charges by Judge Seabury - NYC Fighting President (Part…",
+   "despues": "Third part of \"The Fighting President\" (Universal Films), narrated by Edwin C. Hill. It follows FDR toward the presidency: the 1920 vice-presidential run with Cox, the 1924 convention with Al Smith, his 1928 race for governor, the Bonus Army riots of 1932 and the Chicago convention, where he flew in to accept the nomination and called for a new deal."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "museo-agentes",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "next dev",
+    "build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/blog-publico.mjs && next build && node scripts/limpiar-out.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/paginas-md.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "test:e2e": "playwright test",
+    "worker:dev": "wrangler dev",
+    "worker:deploy": "wrangler deploy",
+    "db:migrar:local": "wrangler d1 migrations apply agent-field-trip --local",
+    "db:migrar": "wrangler d1 migrations apply agent-field-trip --remote",
+    "typecheck:worker": "tsc --noEmit -p worker/tsconfig.json",
+    "test:worker": "vitest run worker",
+    "verificar": "pnpm typecheck && pnpm typecheck:worker && pnpm lint && pnpm test"
+  },
+  "dependencies": {
+    "next": "16.4.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@cloudflare/workers-types": "5.20261019.1",
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.2",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "5.0.5",
+    "wrangler": "4.151.3"
+  },
+  "packageManager": "pnpm@12.16.1"
+}

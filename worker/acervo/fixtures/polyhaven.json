@@ -1,0 +1,169 @@
+{
+ "aarfontein_dawn_2": {
+  "type": 0,
+  "name": "Aarfontein Dawn 2",
+  "categories": [
+   "outdoor",
+   "nature",
+   "natural light"
+  ],
+  "category": "Desert & Arid/Karoo & Scrubland/Rocky Outcrops",
+  "attributes": {
+   "time_of_day": "sunrise",
+   "weather": "partly_cloudy",
+   "light_type": "natural",
+   "contrast": "low",
+   "environment": "outdoor",
+   "sky_view": "open"
+  },
+  "authors": {
+   "Dario Barresi": "All"
+  },
+  "info": "A bit of a hike in the dark up to this point at five in the morning, quite chilly. Seeing both the moon and the sunrise in the same sky was beautiful",
+  "date_taken": 1765169760,
+  "coords": [
+   -32.377278,
+   21.299259
+  ],
+  "evs_cap": 12,
+  "whitebalance": 5303,
+  "category_id": "17f5bde9-351f-5d8d-892e-b92f33187f86",
+  "max_resolution": [
+   24576,
+   12288
+  ],
+  "files_hash": "fd2742fa2eb5c6c7b1ba9062b35a836c5b3b636b",
+  "date_published": 1789430400,
+  "img_version": "9f3e0257",
+  "download_count": 1994,
+  "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/aarfontein_dawn_2.png?width=256&height=256&format=webp&v=9f3e0257",
+  "tags": [
+   "grass",
+   "hilltop",
+   "arid landscape",
+   "blue hour",
+   "mountain",
+   "view"
+  ]
+ },
+ "aerial_asphalt_01": {
+  "type": 1,
+  "date_published": 1597061145,
+  "name": "Aerial Asphalt 01",
+  "categories": [
+   "asphalt",
+   "outdoor",
+   "floor"
+  ],
+  "authors": {
+   "Rob Tuytel": "All"
+  },
+  "max_resolution": [
+   8192,
+   8192
+  ],
+  "files_hash": "cdf3c8f091b3589407bdf0697a2deb2c6b40650d",
+  "category_id": "8871debe-40cf-5e4d-a5e5-1ddfe979f14f",
+  "category": "Asphalt & Bitumen/Asphalt/Worn Road Surface",
+  "attributes": {
+   "surface_use": "floor",
+   "condition": [
+    "weathered",
+    "cracked",
+    "worn"
+   ],
+   "origin": "man_made",
+   "setting": "outdoor",
+   "aerial": true
+  },
+  "img_version": "151f24f1",
+  "download_count": 148702,
+  "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/aerial_asphalt_01.png?width=256&height=256&format=webp&v=151f24f1",
+  "tags": [
+   "road",
+   "flat",
+   "cracked"
+  ]
+ },
+ "ArmChair_01": {
+  "date_published": 1585605600,
+  "name": "Arm Chair 01",
+  "categories": [
+   "furniture",
+   "seating"
+  ],
+  "type": 2,
+  "authors": {
+   "Kirill Sannikov": "All"
+  },
+  "max_resolution": [
+   4096,
+   4096
+  ],
+  "polycount": 5626,
+  "texel_density": 1972.3631956341671,
+  "files_hash": "8a04a102d4a1e1a480bc4288384d4a2dfd649608",
+  "category_id": "11261ec6-df2b-5150-9904-684d2558070d",
+  "category": "Furniture/Seating/Chairs",
+  "attributes": {
+   "condition": [
+    "worn"
+   ],
+   "material": [
+    "wood",
+    "fabric"
+   ]
+  },
+  "img_version": "abbc4732",
+  "download_count": 32750,
+  "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/ArmChair_01.png?width=256&height=256&format=webp&v=abbc4732",
+  "tags": [
+   "gothic",
+   "vintage",
+   "chair",
+   "furniture",
+   "victorian",
+   "couch"
+  ]
+ },
+ "Barrel_01": {
+  "type": 2,
+  "date_published": 1585605600,
+  "name": "Barrel_01",
+  "categories": [
+   "industrial",
+   "containers"
+  ],
+  "authors": {
+   "Jorge Camacho": "All"
+  },
+  "max_resolution": [
+   8192,
+   8192
+  ],
+  "polycount": 2682,
+  "texel_density": 4804.410195602988,
+  "files_hash": "45ce352c4416845813a00e478950b500796b0a60",
+  "category_id": "0348a0e9-773f-5146-9dd0-0d34cbdfee62",
+  "category": "Containers & Storage/Barrels & Drums/Metal Drums",
+  "attributes": {
+   "condition": [
+    "rusted"
+   ],
+   "material": [
+    "metal"
+   ]
+  },
+  "img_version": "29e315a9",
+  "download_count": 60570,
+  "thumbnail_url": "https://cdn.polyhaven.com/asset_img/thumbs/Barrel_01.png?width=256&height=256&format=webp&v=29e315a9",
+  "tags": [
+   "barrel",
+   "oil",
+   "explosive",
+   "radioactive",
+   "metal",
+   "red barrel"
+  ]
+ }
+}

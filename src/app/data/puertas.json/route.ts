@@ -1,0 +1,7 @@
+import { PUERTAS } from '@/lib/puertas';
+
+export const dynamic = 'force-static';
+
+export function GET() {
+  return Response.json(PUERTAS);
+}

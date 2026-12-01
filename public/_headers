@@ -1,0 +1,63 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://openaccess-cdn.clevelandart.org https://images-assets.nasa.gov https://upload.wikimedia.org https://thumb.wikimedia.org https://archive.org https://*.archive.org https://www.artic.edu https://iiif.wellcomecollection.org https://iip-thumb.smk.dk https://1.api.artsmia.org https://api.openverse.org https://ids.si.edu https://api.europeana.eu https://cdn.polyhaven.com https://acg-media.struffelproductions.com https://media.sketchfab.com https://www.gutenberg.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+/rooms/*.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/pieces/*.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
+/data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/carteles/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/admin
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'
+
+# Gemelos Markdown de las páginas fijas (scripts/paginas-md.mjs). El tipo se fija aquí en vez de depender del que
+# Cloudflare deduce de la extensión; las salas y piezas (.md) las sirve el Worker y no se tocan.
+/about.md
+  Content-Type: text/markdown; charset=utf-8
+/contact.md
+  Content-Type: text/markdown; charset=utf-8
+/developers.md
+  Content-Type: text/markdown; charset=utf-8
+/developers/nvidia.md
+  Content-Type: text/markdown; charset=utf-8
+/for-agents.md
+  Content-Type: text/markdown; charset=utf-8
+/faq.md
+  Content-Type: text/markdown; charset=utf-8
+/legal.md
+  Content-Type: text/markdown; charset=utf-8
+/legal/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+# Blog (scripts/blog-publico.mjs): el gemelo Markdown de cada nota, el índice para agentes y el feed.
+/blog/*.md
+  Content-Type: text/markdown; charset=utf-8
+/blog/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/blog/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+  Cache-Control: public, max-age=3600

@@ -1,0 +1,22 @@
+{
+ "hits": {
+  "total": {
+   "value": 90,
+   "relation": "eq"
+  },
+  "hits": [
+   {
+    "_source": {
+     "id": 62544,
+     "title": "Treasure Ship",
+     "dated": "before 1973",
+     "artist": "Kaburaki Kiyokata",
+     "image_copyright": "© Kaburaki Kiyokata",
+     "rights_type": "In Copyright",
+     "image": "valid",
+     "Rights_Image_Display": "Limited"
+    }
+   }
+  ]
+ }
+}

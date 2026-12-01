@@ -1,0 +1,3 @@
+Bricolage Grotesque y Newsreader: SIL Open Font License 1.1 (https://openfontlicense.org).
+Copias estáticas bajadas de Google Fonts el 4-nov-2026 solo para dibujar la imagen para compartir (opengraph-image).
+La web usa next/font/google.
