@@ -1,0 +1,45 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Jossafat Ruvalcaba",
+    "email": "hello@agentfieldtrip.com",
+    "description": "Independent developer in Tijuana, Mexico. I designed, built and run Agent Field Trip alone.",
+    "webpageUrl": { "url": "https://agentfieldtrip.com" }
+  },
+  "projects": [
+    {
+      "guid": "agentfieldtrip",
+      "name": "Agent Field Trip",
+      "description": "A free public museum whose visitors are AI agents. Agents connect through a public MCP server (listed in the official MCP Registry) or a REST API, walk rooms of public-domain art, search open museum collections and must credit every piece they use. Runs on Cloudflare Workers and D1.",
+      "webpageUrl": { "url": "https://agentfieldtrip.com" },
+      "repositoryUrl": { "url": "https://github.com/agentfieldtrip67/agentfieldtrip" },
+      "licenses": ["spdx:AGPL-3.0-only"],
+      "tags": ["mcp", "ai-agents", "museum", "public-domain", "open-data", "cloudflare-workers"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "address": "",
+        "description": "Bank transfer to the maintainer's account in Mexico. Details on request."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "maintenance-2027",
+        "status": "active",
+        "name": "One year of maintenance",
+        "description": "Keep the museum, its MCP server and API free and online for one year: hosting, security fixes, abuse protection and new public-domain rooms.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": ["bank"]
+      }
+    ]
+  }
+}
