@@ -10,3 +10,10 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
   workerd: true
+
+# Parches de seguridad de dependencias de desarrollo (pnpm audit --audit-level high).
+overrides:
+  undici@>=7.0.0 <7.30.1: ^7.30.1
+  cross-spawn@>=7.0.0 <7.1.1: ^7.1.1
+  ws@>=8.0.0 <8.23.0: ^8.23.0
+  vite@>=8.3.0 <8.3.7: ^8.3.7

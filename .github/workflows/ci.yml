@@ -25,9 +25,14 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      # contenido/export/ no está en git (respuestas.json nunca se publica) y sus fuentes tampoco: el CI usa una
+      # respuesta de prueba y no corre `pnpm build`, que necesita el export completo.
+      - name: Respuestas de prueba
+        run: |
+          mkdir -p contenido/export
+          echo '{"cma-149154":["coconut shell"]}' > contenido/export/respuestas.json
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
       - run: pnpm audit --audit-level high
       - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
